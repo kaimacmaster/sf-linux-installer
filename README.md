@@ -1,9 +1,5 @@
 <div align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux--only-555555?style=flat-square&logo=linux&logoColor=white" alt="Platform">
-  <img src="https://img.shields.io/badge/Bash-4.0+-4EAA25?style=flat-square&logo=gnubash&logoColor=white" alt="Bash">
-  <img src="https://img.shields.io/badge/Fonts-147-orange?style=flat-square" alt="Fonts">
-  <img src="https://img.shields.io/badge/DE-GNOME%20%7C%20Cinnamon%20%7C%20XFCE%20%7C%20MATE%20%7C%20KDE-7B68EE?style=flat-square" alt="Desktop Environments">
-  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License">
+  <img src="docs/banner.webp" alt="sf-linux-installer banner" width="100%">
   <h1>sf-linux-installer</h1>
   <p>Install SF Pro, SF Mono, SF Compact, and New York fonts on Linux desktops with a single script.</p>
 </div>
