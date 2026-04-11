@@ -11,7 +11,7 @@
 ## Quick Start
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/roymejia2217/sf-linux-installer.git
 cd sf-linux-installer
 ./install.sh
 ```
