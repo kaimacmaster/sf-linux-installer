@@ -311,6 +311,13 @@ write_fontconfig() {
 
     if [[ "${INSTALL_MODE}" == "user" ]]; then
         mkdir -p "$(dirname "${FONTCONFIG_FILE}")"
+        # Back up an existing config, unless it is already identical to ours.
+        if [[ -f "${FONTCONFIG_FILE}" && "$(cat "${FONTCONFIG_FILE}")" != "$xml" ]]; then
+            local backup
+            backup="${FONTCONFIG_FILE}.bak.$(date +%Y%m%d-%H%M%S)"
+            cp -p "${FONTCONFIG_FILE}" "$backup" || die "Could not back up ${FONTCONFIG_FILE}"
+            log "Backed up existing fontconfig: ${backup}"
+        fi
         echo "$xml" > "${FONTCONFIG_FILE}"
         chown "${ORIGINAL_USER}:" "${FONTCONFIG_FILE}" 2>/dev/null || true
         log "Fontconfig written: ${FONTCONFIG_FILE}"
@@ -362,6 +369,11 @@ remove_fontconfig() {
 apply_desktop_settings() {
     # System install: skip. Desktop settings are per-user, not system-wide.
     [[ "${INSTALL_MODE}" == "user" ]] || return 0
+
+    if [[ "${DRY_RUN}" == true ]]; then
+        log "[dry-run] Would apply desktop font settings (DE=${XDG_CURRENT_DESKTOP:-none})"
+        return 0
+    fi
 
     local de="${XDG_CURRENT_DESKTOP:-}"
     de="${de,,}"
@@ -540,11 +552,9 @@ reload_desktop() {
                 run_as_user $signal_cmd -HUP mate-panel 2>/dev/null && \
                 log "MATE refreshed" || true
             ;;
-        *gnome*)
-            pgrep -x gnome-shell &>/dev/null && \
-                run_as_user $signal_cmd -HUP gnome-shell 2>/dev/null && \
-                log "GNOME refreshed" || true
-            ;;
+        # GNOME is deliberately not signalled: gnome-shell does not handle SIGHUP,
+        # so it would exit and, on Wayland, end the whole session. It picks up
+        # gsettings font changes on its own.
         *xfce*)
             # XFCE: xfce4-panel doesn't reload fonts on HUP.
             # The proper way is to restart xfsettingsd which manages fonts.
